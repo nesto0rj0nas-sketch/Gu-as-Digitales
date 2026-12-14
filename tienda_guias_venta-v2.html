@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Digital | Oferta Especial 9.000 Bs</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --gold: #f59e0b;
+      --border: #1e293b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 50px; }
+    .top-bar {
+      background: linear-gradient(90deg, #065f46, #047857);
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 18px 16px; }
+    header { text-align: center; padding: 22px 0 28px; }
+    header h1 { font-size: 1.85rem; margin-bottom: 8px; line-height: 1.2; }
+    header p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .ebook-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .ebook-card:hover { border-color: var(--accent); }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .ebook-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .ebook-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+    .old-price {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+    .offer-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      vertical-align: middle;
+    }
+    .price-tag { font-weight: 800; font-size: 1.12rem; color: var(--gold); }
+    .price-sub { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    .btn {
+      background: var(--accent);
+      color: #042f2e;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-outline {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .checkout-box {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 10px;
+    }
+    .checkout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .offer-badge {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-btn.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+    .pay-details {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #1e293b;
+      font-size: 0.92rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: var(--muted); }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .alert.error { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fecaca; display: block; }
+    .alert.success { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--accent); color: #a7f3d0; display: block; }
+    .whatsapp-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .admin-section {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; word-break: break-word; }
+    th { background: var(--card-2); color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    PROMO ACTIVA: Cualquier guía en PDF a solo 9.000 Bs (Antes 15.000 Bs) • Anzoátegui y toda Venezuela
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>Guías Prácticas Digitales</h1>
+      <p>Aprovecha la oferta especial por guía en formato PDF. Realiza tu pago en Bolívares o Dólares digitales y envía tu comprobante para recibir acceso.</p>
+    </header>
+
+    <div class="grid" id="catalogGrid"></div>
+
+    <section class="checkout-box" id="checkoutSection">
+      <div class="checkout-header">
+        <div>
+          <span style="font-size:0.8rem; color:var(--muted);">Guía seleccionada en oferta (9.000 Bs):</span>
+          <h2 id="selectedTitle" style="font-size:1.2rem;">Pagos Online desde Venezuela Sin Bloqueos</h2>
+        </div>
+        <div class="offer-badge">Oferta activa sin límite de tiempo</div>
+      </div>
+
+      <div class="form-group">
+        <label for="ebookSelect">Cambiar guía del catálogo:</label>
+        <select id="ebookSelect" onchange="selectEbookByIndex(this.value)"></select>
+      </div>
+
+      <label style="display:block; font-size:0.88rem; margin-bottom:8px; color:var(--muted);">1. Elige tu método de pago:</label>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="setPaymentMethod('pagomovil', this)">Pago Móvil (9.000 Bs)</button>
+        <button type="button" class="tab-btn" onclick="setPaymentMethod('zinli', this)">Zinli (USD)</button>
+        <button type="button" class="tab-btn" onclick="setPaymentMethod('binance', this)">Binance USDT</button>
+      </div>
+
+      <div class="pay-details" id="paymentDetailsBox"></div>
+
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label for="buyerEmail">Tu correo electrónico (para respaldo del envío):</label>
+          <input type="email" id="buyerEmail" placeholder="tucorreo@gmail.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="refNumber">Número de referencia o ID de transacción:</label>
+          <input type="text" id="refNumber" placeholder="Ej: 123456" minlength="4" required />
+        </div>
+
+        <div class="form-group">
+          <label for="receiptFile">Captura del comprobante de pago (imagen):</label>
+          <input type="file" id="receiptFile" accept="image/*" required />
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn" style="width:100%; padding:13px; font-size:1rem;">
+          Registrar Comprobante y Enviar por WhatsApp
+        </button>
+      </form>
+
+      <div id="feedbackBox"></div>
+    </section>
+
+    <div class="admin-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong>Panel Admin (Verificación local de registros)</strong>
+        <button type="button" class="btn-outline" onclick="toggleAdmin()">Mostrar / Ocultar</button>
+      </div>
+      <div id="adminPanel" style="display:none; margin-top:12px;">
+        <p style="margin-bottom:8px;">Verifica siempre cada referencia y el capture recibido antes de entregar el enlace de descarga.</p>
+        <button type="button" class="btn-outline" style="color:#fca5a5; border-color:var(--danger);" onclick="clearRecords()">Borrar registros de prueba</button>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>eBook</th>
+                <th>Método</th>
+                <th>Referencia</th>
+                <th>Correo</th>
+                <th>Comprobante</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN DE VENTA (WHATSAPP DE CONTACTO Y GUÍAS)
+    // =========================================================
+    // Reemplaza el número con código de país sin "+" ni espacios (ej: 584129289168)
+    const WHATSAPP_PHONE = "584129289168";
+
+    const EBOOKS = [
+      {
+        id: "pagos-online",
+        badge: "MÁS VENDIDO • OFERTA 40% OFF",
+        title: "Pagos Online desde Venezuela Sin Bloqueos",
+        desc: "Paso a paso para pagar suscripciones, recargar billeteras y evitar rechazos o comisiones innecesarias.",
+        oldBs: "15.000 Bs",
+        bs: "9.000 Bs",
+        bsClean: "9000",
+        usd: "5.00 USD",
+        driveUrl: "https://drive.google.com/file/d/1XUdk3d_m1Cb0VgGXWr61YZJkQf_3aIUQ/view?usp=drivesdk"
+      },
+      {
+        id: "importar-usa-china",
+        badge: "ALTA DEMANDA • OFERTA 40% OFF",
+        title: "Importar de EE. UU. y China a Venezuela",
+        desc: "Compra en Amazon, Shein, Temu y AliExpress usando casilleros seguros, consolidación y cálculo de envío.",
+        oldBs: "15.000 Bs",
+        bs: "9.000 Bs",
+        bsClean: "9000",
+        usd: "5.00 USD",
+        driveUrl: "https://drive.google.com/file/d/1D6xYIRggNFZfEI20DmJbx8FCz7C0FXsz/view?usp=drivesdk"
+      },
+      {
+        id: "trabajo-remoto",
+        badge: "INGRESOS EN USD • OFERTA 40% OFF",
+        title: "Trabajo Remoto y Ganar en Dólares desde Casa",
+        desc: "Plataformas reales, armado de perfil desde cero, plantillas de propuestas y cobro seguro sin experiencia previa.",
+        oldBs: "15.000 Bs",
+        bs: "9.000 Bs",
+        bsClean: "9000",
+        usd: "5.00 USD",
+        driveUrl: "https://drive.google.com/file/d/1Zwk03BzRGH93A4r1eTyg9nY7Hrjbqk1e/view?usp=drivesdk"
+      },
+      {
+        id: "ia-emprendedores",
+        badge: "PRODUCTIVIDAD • OFERTA 40% OFF",
+        title: "Manual de IA Práctica para Negocios y Emprendedores",
+        desc: "Prompts listos para copiar y pegar en ventas, redes sociales, atención por WhatsApp y organización.",
+        oldBs: "15.000 Bs",
+        bs: "9.000 Bs",
+        bsClean: "9000",
+        usd: "5.00 USD",
+        driveUrl: "https://drive.google.com/file/d/1WzinY2_uHirSjMzCMqactXCr9zaahHpx/view?usp=drivesdk"
+      },
+      {
+        id: "binance-p2p",
+        badge: "SEGURIDAD CRIPTO • OFERTA 40% OFF",
+        title: "Guía Segura de Binance P2P para Principiantes",
+        desc: "Filtros obligatorios, detección de estafas de triangulación y pasos seguros para comprar o vender USDT.",
+        oldBs: "15.000 Bs",
+        bs: "9.000 Bs",
+        bsClean: "9000",
+        usd: "5.00 USD",
+        driveUrl: "https://drive.google.com/file/d/1ntpZNpST7yP2pkiFgGNdO7kTYI7eH32j/view?usp=drivesdk"
+      },
+      {
+        id: "postres-frios",
+        badge: "EMPRENDIMIENTO • OFERTA 40% OFF",
+        title: "Recetario Rentable: Postres Fríos para Vender",
+        desc: "Recetas comerciales de alta rotación, rendimiento por porción, cálculo real de costos y márgenes.",
+        oldBs: "15.000 Bs",
+        bs: "9.000 Bs",
+        bsClean: "9000",
+        usd: "5.00 USD",
+        driveUrl: "https://drive.google.com/file/d/1K3T1BxMsfN5Z038xK_D7sv561A15Ze4r/view?usp=drivesdk"
+      }
+    ];
+
+    const PAYMENT_INFO = {
+      pagomovil: {
+        bank: "(0191) Banco Nacional de Crédito",
+        phoneDisplay: "0412-928-91-68",
+        phoneCopy: "04129289168",
+        idDisplay: "21.392.480",
+        idCopy: "21392480"
+      },
+      zinli: {
+        email: "nesto0rj0nas@gmail.com",
+        note: "Envía el monto promocional exacto en USD sin notas de cripto."
+      },
+      binance: {
+        payId: "nesto0rj0nas@gmail.com",
+        note: "Red USDT / Binance Pay sin comisión interna."
+      }
+    };
+
+    const STORAGE_KEY = "ebook_orders_v1";
+    let currentEbookIndex = 0;
+    let currentMethod = "pagomovil";
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function init() {
+      const grid = document.getElementById("catalogGrid");
+      const select = document.getElementById("ebookSelect");
+
+      EBOOKS.forEach((book, idx) => {
+        const card = document.createElement("div");
+        card.className = "ebook-card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${escapeHTML(book.badge)}</span>
+            <h3>${escapeHTML(book.title)}</h3>
+            <p>${escapeHTML(book.desc)}</p>
+          </div>
+          <div class="price-row">
+            <div>
+              <div>
+                <span class="old-price">${escapeHTML(book.oldBs)}</span>
+                <span class="offer-pill">OFERTA</span>
+              </div>
+              <span class="price-tag">${escapeHTML(book.bs)}</span>
+              <span class="price-sub">o ${escapeHTML(book.usd)} (Zinli / USDT)</span>
+            </div>
+            <button type="button" class="btn" onclick="chooseAndScroll(${idx})">Obtener Oferta</button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${book.title} — OFERTA ${book.bs} (antes ${book.oldBs})`;
+        select.appendChild(opt);
+      });
+
+      renderPaymentDetails();
+      renderAdminTable();
+    }
+
+    function chooseAndScroll(idx) {
+      selectEbookByIndex(idx);
+      document.getElementById("checkoutSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectEbookByIndex(idx) {
+      currentEbookIndex = Number(idx);
+      document.getElementById("ebookSelect").value = currentEbookIndex;
+      document.getElementById("selectedTitle").textContent = EBOOKS[currentEbookIndex].title;
+      document.getElementById("feedbackBox").innerHTML = "";
+      renderPaymentDetails();
+    }
+
+    function setPaymentMethod(method, btnEl) {
+      currentMethod = method;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderPaymentDetails();
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "¡Copiado!";
+          setTimeout(() => btn.textContent = orig, 1400);
+        }).catch(() => fallbackCopy(text, btn));
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const orig = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => btn.textContent = orig, 1400);
+      } catch (err) {
+        alert("Copia manualmente: " + text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function renderPaymentDetails() {
+      const box = document.getElementById("paymentDetailsBox");
+      const book = EBOOKS[currentEbookIndex];
+
+      if (currentMethod === "pagomovil") {
+        const pm = PAYMENT_INFO.pagomovil;
+        box.innerHTML = `
+          <div class="detail-row"><span>Banco:</span><strong>${escapeHTML(pm.bank)}</strong></div>
+          <div class="detail-row">
+            <span>Teléfono: <strong>${escapeHTML(pm.phoneDisplay)}</strong></span>
+            <button type="button" class="btn-outline" onclick="copyText('${pm.phoneCopy}', this)">Copiar</button>
+          </div>
+          <div class="detail-row">
+            <span>Cédula: <strong>${escapeHTML(pm.idDisplay)}</strong></span>
+            <button type="button" class="btn-outline" onclick="copyText('${pm.idCopy}', this)">Copiar</button>
+          </div>
+          <div class="detail-row">
+            <span>Monto oferta: <strong style="color:var(--gold);">${escapeHTML(book.bs)}</strong> <span class="old-price">${escapeHTML(book.oldBs)}</span></span>
+            <button type="button" class="btn-outline" onclick="copyText('${book.bsClean}', this)">Copiar</button>
+          </div>
+        `;
+      } else if (currentMethod === "zinli") {
+        const z = PAYMENT_INFO.zinli;
+        box.innerHTML = `
+          <div class="detail-row">
+            <span>Correo Zinli: <strong>${escapeHTML(z.email)}</strong></span>
+            <button type="button" class="btn-outline" onclick="copyText('${z.email}', this)">Copiar</button>
+          </div>
+          <div class="detail-row"><span>Monto promocional:</span><strong style="color:var(--gold);">${escapeHTML(book.usd)}</strong></div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">${escapeHTML(z.note)}</div>
+        `;
+      } else {
+        const b = PAYMENT_INFO.binance;
+        box.innerHTML = `
+          <div class="detail-row">
+            <span>Correo / Binance Pay: <strong>${escapeHTML(b.payId)}</strong></span>
+            <button type="button" class="btn-outline" onclick="copyText('${b.payId}', this)">Copiar</button>
+          </div>
+          <div class="detail-row"><span>Monto promocional:</span><strong style="color:var(--gold);">${escapeHTML(book.usd)} (USDT)</strong></div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">${escapeHTML(b.note)}</div>
+        `;
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const feedback = document.getElementById("feedbackBox");
+      const email = document.getElementById("buyerEmail").value.trim();
+      const ref = document.getElementById("refNumber").value.trim();
+      const fileInput = document.getElementById("receiptFile");
+      const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "Sin archivo";
+      const book = EBOOKS[currentEbookIndex];
+
+      if (fileInput.files && fileInput.files[0] && !fileInput.files[0].type.startsWith("image/")) {
+        feedback.innerHTML = `<div class="alert error">Por favor selecciona una imagen válida como comprobante de pago.</div>`;
+        return;
+      }
+
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const duplicate = records.some(r => String(r.ref).toLowerCase() === ref.toLowerCase());
+
+      if (duplicate) {
+        feedback.innerHTML = `<div class="alert error">Esta referencia (${escapeHTML(ref)}) ya fue registrada anteriormente. Verifica tu comprobante o ingresa una referencia válida.</div>`;
+        return;
+      }
+
+      const amountLabel = currentMethod === "pagomovil" ? book.bs : book.usd;
+      records.unshift({
+        date: new Date().toLocaleString("es-VE"),
+        book: book.title,
+        method: currentMethod.toUpperCase(),
+        ref: ref,
+        email: email,
+        fileName: fileName
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      renderAdminTable();
+
+      const waMessage = [
+        "Hola, realicé el pago de una guía digital:",
+        `• Guía: ${book.title}`,
+        `• Método: ${currentMethod.toUpperCase()} (${amountLabel})`,
+        `• Referencia: ${ref}`,
+        `• Correo: ${email}`,
+        `• Archivo adjunto en el formulario: ${fileName}`,
+        "Adjuntaré aquí la captura del comprobante para recibir mi acceso."
+      ].join("
+");
+
+      const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(waMessage)}`;
+
+      feedback.innerHTML = `
+        <div class="alert success">
+          <strong>¡Comprobante registrado para "${escapeHTML(book.title)}"!</strong><br/>
+          Referencia <strong>${escapeHTML(ref)}</strong> asociada a <strong>${escapeHTML(email)}</strong>.<br/>
+          Para que validemos tu pago y te enviemos el acceso al PDF, envía el mensaje y adjunta tu captura por WhatsApp:<br/>
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="whatsapp-link">Enviar Comprobante por WhatsApp</a>
+        </div>
+      `;
+      document.getElementById("orderForm").reset();
+    }
+
+    function toggleAdmin() {
+      const panel = document.getElementById("adminPanel");
+      const isHidden = window.getComputedStyle(panel).display === "none";
+      panel.style.display = isHidden ? "block" : "none";
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+      if (!records.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No hay registros guardados todavía.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = records.map(r => `
+        <tr>
+          <td>${escapeHTML(r.date)}</td>
+          <td>${escapeHTML(r.book)}</td>
+          <td>${escapeHTML(r.method)}</td>
+          <td>${escapeHTML(r.ref)}</td>
+          <td>${escapeHTML(r.email)}</td>
+          <td>${escapeHTML(r.fileName || "N/A")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function clearRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAdminTable();
+      document.getElementById("feedbackBox").innerHTML = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
